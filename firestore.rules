@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Generated websites saved per authenticated user
+    match /users/{userId}/generatedSites/{docId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Contact submissions created from generated pages
+    match /submissions/{docId} {
+      allow create: if request.auth != null;
+      allow read: if false;
+    }
+  }
+}

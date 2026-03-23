@@ -4,6 +4,39 @@ import { db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
 import { generateWebsiteComponent, refineSiteWithInstruction } from "../services/websiteGenerator";
 
+const GEN_STEPS = [
+  { icon: "🔍", label: "Analyzing your business details" },
+  { icon: "🎨", label: "Designing color palette & fonts" },
+  { icon: "✍️", label: "Crafting website content & copy" },
+  { icon: "🏗️", label: "Building page structure & layout" },
+  { icon: "💅", label: "Polishing animations & visuals" },
+  { icon: "🚀", label: "Finalizing & preparing preview" },
+];
+
+const GEN_MESSAGES = [
+  "Great things take just a moment...",
+  "AI is engineering your perfect site...",
+  "Selecting industry-perfect typography...",
+  "Adding smart conversion elements...",
+  "Building fully responsive layouts...",
+  "Almost ready to impress your visitors!",
+  "Polishing every pixel with care...",
+  "Crafting your competitive advantage...",
+];
+
+function getGenStep(elapsed) {
+  if (elapsed < 6) return 0;
+  if (elapsed < 12) return 1;
+  if (elapsed < 18) return 2;
+  if (elapsed < 24) return 3;
+  if (elapsed < 30) return 4;
+  return 5;
+}
+
+function getGenProgress(elapsed) {
+  return Math.min(92, Math.round((elapsed / 35) * 100));
+}
+
 function generatePreviewHTML(generatedSite) {
   const safeHtml = JSON.stringify(String(generatedSite?.html || ""));
   const safeCss = JSON.stringify(String(generatedSite?.css || ""));
@@ -292,8 +325,54 @@ function DashboardPage() {
     setTimeout(() => URL.revokeObjectURL(previewUrl), 60000);
   }
 
+  const currentGenStep = getGenStep(elapsedSeconds);
+  const genProgress = getGenProgress(elapsedSeconds);
+  const genMessage = GEN_MESSAGES[Math.floor(elapsedSeconds / 4) % GEN_MESSAGES.length];
+
   return (
     <main className="screen dashboard-screen">
+      {isGenerating && (
+        <div className="gen-overlay">
+          <div className="gen-box">
+            <div className="gen-logo-pulse">
+              <span className="gen-logo-icon">⚡</span>
+            </div>
+            <h3 className="gen-title">Building Your Website</h3>
+            <p className="gen-message">{genMessage}</p>
+
+            <div className="gen-progress-track">
+              <div className="gen-progress-fill" style={{ width: `${genProgress}%` }} />
+              <span className="gen-progress-pct">{genProgress}%</span>
+            </div>
+
+            <div className="gen-steps-list">
+              {GEN_STEPS.map((step, i) => {
+                const done = i < currentGenStep;
+                const active = i === currentGenStep;
+                return (
+                  <div
+                    key={i}
+                    className={`gen-step-row${done ? " gen-step-done" : ""}${active ? " gen-step-active" : ""}`}
+                  >
+                    <span className="gen-step-icon-wrap">
+                      {done ? "✅" : active ? step.icon : "⬜"}
+                    </span>
+                    <span className="gen-step-label">{step.label}</span>
+                    {active && (
+                      <span className="gen-racer" aria-hidden="true">🏃</span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <p className="gen-elapsed-text">
+              ⏱ {elapsedSeconds}s elapsed &nbsp;·&nbsp; Typical: 10–35s
+            </p>
+          </div>
+        </div>
+      )}
+
       <header className="panel dashboard-header">
         <div>
           <p className="eyebrow">Dashboard</p>
@@ -372,18 +451,23 @@ function DashboardPage() {
             {generatorError ? <p className="error-text">{generatorError}</p> : null}
             {saveStatus ? <p className="success-text">{saveStatus}</p> : null}
 
-            <button className="primary-button" type="submit" disabled={isGenerating}>
-              {isGenerating ? `Generating (${elapsedSeconds}s)...` : "Create Now"}
+            <button className="primary-button generate-btn" type="submit" disabled={isGenerating}>
+              {isGenerating ? (
+                <span className="btn-generating">
+                  <span className="btn-spinner" /> Generating...
+                </span>
+              ) : (
+                "⚡ Create Website Now"
+              )}
             </button>
 
             <div className="generation-status" role="status" aria-live="polite">
               <p className="status-title">Generation Status</p>
-              <p className="status-line">Current step: {generationPhase}</p>
-              {isGenerating ? <p className="status-line">Elapsed: {elapsedSeconds}s</p> : null}
+              <p className="status-line">Step: {generationPhase}</p>
               {!isGenerating && lastDurationSeconds !== null ? (
-                <p className="status-line">Last run completed in {lastDurationSeconds}s</p>
+                <p className="status-line success-text">✅ Completed in {lastDurationSeconds}s</p>
               ) : null}
-              <p className="status-hint">Typical generation time: 10s to 35s.</p>
+              <p className="status-hint">Typical generation: 10–35s</p>
             </div>
           </form>
         </article>

@@ -1048,148 +1048,15 @@ button:disabled {
   color: var(--text);
 }
 
-/* Contact Modal */
-
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  padding: 1rem;
-}
-
-.modal-content {
-  background: white;
-  border-radius: 1.25rem;
-  padding: 2rem;
-  max-width: 500px;
-  width: 100%;
-  box-shadow: 0 20px 60px rgba(0, 51, 102, 0.2);
-  position: relative;
-  animation: slideUp 300ms ease;
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.modal-close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  background: #f0f4f8;
-  border-radius: 50%;
-  font: 600 1.2rem/1 "Sora", "Segoe UI", sans-serif;
-  color: var(--muted);
-  cursor: pointer;
-  transition: all 140ms ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.modal-close:hover {
-  background: #d7e4ef;
-  color: var(--text);
-}
-
-.modal-title {
-  margin: 0 0 0.5rem;
-  font: 700 1.8rem/1.1 "Sora", "Segoe UI", sans-serif;
-  color: var(--text);
-}
-
-.modal-subtitle {
-  margin: 0 0 1.5rem;
-  font: 400 0.95rem/1.5 "Sora", "Segoe UI", sans-serif;
-  color: var(--muted);
-}
-
-.modal-form {
-  display: grid;
-  gap: 1rem;
-}
-
-.modal-form label {
-  display: grid;
-  gap: 0.4rem;
-}
-
-.modal-form label span {
-  font: 500 0.85rem/1.2 "Space Grotesk", "Segoe UI", sans-serif;
-  color: var(--text);
-}
-
-.modal-form input,
-.modal-form select,
-.modal-form textarea {
-  border: 1px solid #d7e4ef;
-  border-radius: 0.75rem;
-  padding: 0.7rem 0.8rem;
-  font: 400 0.9rem/1.4 "Sora", "Segoe UI", sans-serif;
-  color: var(--text);
-  background: #fcfeff;
-  outline: none;
-  transition: border-color 140ms ease, box-shadow 140ms ease;
-}
-
-.modal-form input:focus,
-.modal-form select:focus,
-.modal-form textarea:focus {
-  border-color: var(--brand);
-  box-shadow: 0 0 0 3px rgba(0, 103, 209, 0.1);
-}
-
-.phone-group {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 0.8rem;
-}
-
-.modal-button {
-  background: linear-gradient(135deg, #0067d1 0%, #0098f0 100%);
-  color: white;
-  border: 0;
-  border-radius: 0.75rem;
-  padding: 0.8rem 1.5rem;
-  font: 600 0.95rem/1 "Sora", "Segoe UI", sans-serif;
-  cursor: pointer;
-  transition: all 140ms ease;
-  margin-top: 0.5rem;
-  box-shadow: 0 8px 20px rgba(0, 104, 210, 0.25);
-}
-
-.modal-button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 28px rgba(0, 104, 210, 0.35);
-}
-
-.modal-button:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
+/* ============================================================
+   Privacy Policy Page
+   ============================================================ */
 
 .error-text,
 .success-text {
   margin: 0;
   font: 500 0.85rem/1.4 "Space Grotesk", "Segoe UI", sans-serif;
-  padding: 0.7rem;
+  padding: 0.5rem 0.7rem;
   border-radius: 0.6rem;
 }
 
@@ -1204,14 +1071,6 @@ button:disabled {
 }
 
 @media (max-width: 768px) {
-  .modal-content {
-    padding: 1.5rem;
-  }
-
-  .phone-group {
-    grid-template-columns: 1fr;
-  }
-
   .nav-links {
     gap: 1rem;
   }
@@ -1224,10 +1083,6 @@ button:disabled {
     padding: 1.5rem 1rem;
   }
 }
-
-/* ============================================================
-   Dashboard 3-column layout (form | preview | chat)
-   ============================================================ */
 
 .dashboard-grid-3col {
   display: grid;
@@ -1362,3 +1217,743 @@ button:disabled {
   padding: 0.72rem 1.15rem;
   height: fit-content;
 }
+
+/* ============================================================
+   Generation Overlay — Racing Animation
+   ============================================================ */
+
+.gen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(10, 16, 40, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeInOverlay 300ms ease;
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.gen-box {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 2.2rem 2rem;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 32px 80px rgba(0, 51, 102, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  animation: slideUpBox 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideUpBox {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.gen-logo-pulse {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, #0067d1, #0098f0);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin: 0 auto;
+  animation: logoPulse 1.8s ease-in-out infinite;
+  box-shadow: 0 0 0 0 rgba(0, 104, 210, 0.4);
+}
+
+@keyframes logoPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 104, 210, 0.4); transform: scale(1); }
+  50%       { box-shadow: 0 0 0 14px rgba(0, 104, 210, 0); transform: scale(1.06); }
+}
+
+.gen-title {
+  text-align: center;
+  font: 700 1.4rem/1.2 "Sora", "Segoe UI", sans-serif;
+  color: #102132;
+  margin: 0;
+}
+
+.gen-message {
+  text-align: center;
+  font: 400 0.95rem/1.5 "Space Grotesk", "Segoe UI", sans-serif;
+  color: #5a7288;
+  margin: 0;
+  min-height: 1.5em;
+  transition: opacity 400ms ease;
+}
+
+.gen-progress-track {
+  position: relative;
+  height: 10px;
+  background: #e8f0f8;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.gen-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #0067d1, #0098f0, #00c8ff);
+  background-size: 200% 100%;
+  border-radius: 99px;
+  transition: width 800ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: progressShimmer 2s linear infinite;
+}
+
+@keyframes progressShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.gen-progress-pct {
+  position: absolute;
+  right: 0;
+  top: -22px;
+  font: 600 0.75rem/1 "Space Grotesk", sans-serif;
+  color: #0067d1;
+}
+
+.gen-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+  background: #f8fbff;
+  border: 1px solid #ddeaf6;
+  border-radius: 1rem;
+  padding: 0.9rem 1rem;
+}
+
+.gen-step-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 400 0.88rem/1.3 "Space Grotesk", "Segoe UI", sans-serif;
+  color: #8aa5be;
+  opacity: 0.5;
+  transition: all 350ms ease;
+}
+
+.gen-step-row.gen-step-done {
+  color: #0a7a3c;
+  opacity: 1;
+}
+
+.gen-step-row.gen-step-active {
+  color: #0067d1;
+  opacity: 1;
+  font-weight: 600;
+}
+
+.gen-step-icon-wrap {
+  font-size: 1rem;
+  width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.gen-step-label {
+  flex: 1;
+}
+
+.gen-racer {
+  animation: racerBounce 0.5s ease-in-out infinite alternate;
+  font-size: 1rem;
+}
+
+@keyframes racerBounce {
+  from { transform: translateX(0); }
+  to   { transform: translateX(6px); }
+}
+
+.gen-elapsed-text {
+  text-align: center;
+  font: 400 0.8rem/1.4 "Space Grotesk", sans-serif;
+  color: #8aa5be;
+  margin: 0;
+}
+
+/* ============================================================
+   Generate Button Spinner
+   ============================================================ */
+
+.btn-generating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.generate-btn {
+  font-size: 1rem;
+  padding: 0.9rem 1.2rem;
+  box-shadow: 0 12px 28px rgba(0, 104, 210, 0.35);
+}
+
+/* ============================================================
+   Landing Page Hero — Browser Mockup
+   ============================================================ */
+
+.hero-browser-mockup {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: white;
+  border-radius: 1.2rem;
+  box-shadow: 0 32px 80px rgba(0, 51, 102, 0.18), 0 2px 0 rgba(0,0,0,0.06) inset;
+  border: 1px solid #d7e4ef;
+  overflow: hidden;
+  animation: float 4s ease-in-out infinite;
+}
+
+.browser-topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #f0f4f8;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #dde8f2;
+}
+
+.browser-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-red    { background: #ff5f57; }
+.dot-yellow { background: #febc2e; }
+.dot-green  { background: #28c840; }
+
+.browser-address-bar {
+  margin-left: 0.4rem;
+  flex: 1;
+  background: white;
+  border: 1px solid #d7e4ef;
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.65rem;
+  font: 400 0.75rem/1.3 "Space Grotesk", sans-serif;
+  color: #5a7288;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.browser-lock {
+  font-size: 0.7rem;
+}
+
+.browser-body {
+  padding: 0.75rem 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.mock-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+}
+
+.mock-logo-bar {
+  width: 80px;
+  height: 10px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #0067d1, #0098f0);
+}
+
+.mock-nav-links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mock-nav-links span {
+  display: inline-block;
+  width: 36px;
+  height: 8px;
+  border-radius: 99px;
+  background: #d7e4ef;
+}
+
+.mock-hero-section {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: linear-gradient(135deg, #eef5ff 0%, #f8fbff 100%);
+  border-radius: 0.8rem;
+  padding: 1rem;
+}
+
+.mock-hero-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mock-h1 {
+  height: 12px;
+  border-radius: 6px;
+}
+
+.mock-para {
+  height: 8px;
+  border-radius: 4px;
+}
+
+.mock-cta-row {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+.mock-btn-primary {
+  width: 70px;
+  height: 22px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #0067d1, #0098f0) !important;
+  animation: none !important;
+}
+
+.mock-btn-ghost {
+  width: 55px;
+  height: 22px;
+  border-radius: 99px;
+  border: 1.5px solid #c7dced;
+  background: transparent !important;
+  animation: none !important;
+}
+
+.mock-hero-img {
+  width: 72px;
+  height: 72px;
+  border-radius: 0.6rem;
+  flex-shrink: 0;
+}
+
+.mock-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.mock-small-card {
+  height: 52px;
+  border-radius: 0.6rem;
+}
+
+/* Shimmer animation for skeleton bars */
+.shimmer-bar {
+  background: linear-gradient(90deg, #e8f0f8 25%, #f4f8fd 50%, #e8f0f8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.browser-glow {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 80px;
+  background: radial-gradient(ellipse, rgba(0, 103, 209, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-badge-floating {
+  position: absolute;
+  bottom: -14px;
+  right: 20px;
+  background: white;
+  border: 1.5px solid #d7e4ef;
+  border-radius: 99px;
+  padding: 0.45rem 0.9rem;
+  font: 600 0.78rem/1 "Space Grotesk", sans-serif;
+  color: #0067d1;
+  box-shadow: 0 4px 16px rgba(0, 51, 102, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 1.5rem;
+}
+
+/* ============================================================
+   Stats Band
+   ============================================================ */
+
+.stats-band {
+  background: linear-gradient(135deg, #0067d1 0%, #0041a8 100%);
+  padding: 3rem 1.5rem;
+  margin-top: 0;
+}
+
+.stats-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  text-align: center;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.stat-value {
+  font: 800 2.4rem/1 "Sora", "Segoe UI", sans-serif;
+  color: white;
+  letter-spacing: -0.03em;
+}
+
+.stat-label {
+  font: 500 0.9rem/1.3 "Space Grotesk", "Segoe UI", sans-serif;
+  color: rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 700px) {
+  .stats-inner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .stat-value {
+    font-size: 1.9rem;
+  }
+}
+
+/* ============================================================
+   Section Eyebrow label
+   ============================================================ */
+
+.section-eyebrow {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  font: 700 0.72rem/1.2 "Space Grotesk", "Segoe UI", sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0067d1;
+  background: rgba(0, 103, 209, 0.08);
+  padding: 0.3rem 0.75rem;
+  border-radius: 99px;
+}
+
+.features-header,
+.testimonials-header {
+  text-align: center;
+}
+
+/* ============================================================
+   CTA Section — Extra polish
+   ============================================================ */
+
+.cta-section {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(135deg, #f0f8ff 0%, #e8f4ff 100%);
+  border: 1px solid #c7dced;
+  border-radius: 1.5rem;
+  margin: 2rem 1.5rem 3rem;
+  max-width: 1000px;
+  padding: 4rem 2rem 3.5rem;
+}
+
+.cta-glow {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 200px;
+  background: radial-gradient(ellipse, rgba(0, 103, 209, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-no-cc {
+  margin: 0.8rem 0 0;
+  font: 400 0.82rem/1.4 "Space Grotesk", sans-serif;
+  color: #5a7288;
+}
+
+/* ============================================================
+   Feature Icon — Emoji style
+   ============================================================ */
+
+.feature-icon-emoji {
+  font-size: 2rem;
+  background: transparent;
+  color: inherit;
+  border-radius: 0;
+}
+
+/* ============================================================
+   Contact Modal — Revamped
+   ============================================================ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 16, 40, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: fadeInOverlay 250ms ease;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 1.5rem;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 32px 80px rgba(0, 51, 102, 0.25);
+  position: relative;
+  animation: slideUpBox 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: rgba(255,255,255,0.25);
+  border-radius: 50%;
+  font: 600 1rem/1 "Sora", "Segoe UI", sans-serif;
+  color: rgba(255,255,255,0.85);
+  cursor: pointer;
+  transition: all 140ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.modal-close:hover {
+  background: rgba(255,255,255,0.4);
+  color: white;
+}
+
+.modal-header-gradient {
+  background: linear-gradient(135deg, #0067d1 0%, #0098f0 100%);
+  padding: 2rem 2rem 1.5rem;
+  text-align: center;
+  color: white;
+}
+
+.modal-header-icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.modal-title {
+  margin: 0 0 0.4rem;
+  font: 700 1.6rem/1.1 "Sora", "Segoe UI", sans-serif;
+  color: white;
+}
+
+.modal-subtitle {
+  margin: 0;
+  font: 400 0.9rem/1.4 "Space Grotesk", "Segoe UI", sans-serif;
+  color: rgba(255,255,255,0.8);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem 2rem 2rem;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.modal-field label {
+  font: 500 0.85rem/1.2 "Space Grotesk", "Segoe UI", sans-serif;
+  color: #234059;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.field-icon {
+  font-size: 0.9rem;
+}
+
+.modal-field input,
+.modal-field select,
+.modal-field textarea {
+  border: 1.5px solid #d7e4ef;
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  font: 400 0.92rem/1.45 "Space Grotesk", "Segoe UI", sans-serif;
+  color: #102132;
+  background: #fafcff;
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+  width: 100%;
+}
+
+.modal-field input:focus,
+.modal-field select:focus,
+.modal-field textarea:focus {
+  border-color: #0067d1;
+  box-shadow: 0 0 0 3px rgba(0, 103, 209, 0.12);
+}
+
+.modal-phone-row {
+  flex-direction: row;
+  gap: 0.75rem;
+}
+
+.phone-code-wrap {
+  flex: 0 0 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.phone-number-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.modal-error {
+  background: rgba(183, 38, 38, 0.07);
+  color: #b72626;
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.modal-submit-btn {
+  background: linear-gradient(135deg, #0067d1 0%, #0098f0 100%);
+  color: white;
+  border: 0;
+  border-radius: 0.9rem;
+  padding: 0.9rem 1.5rem;
+  font: 600 1rem/1 "Sora", "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: all 150ms ease;
+  box-shadow: 0 8px 24px rgba(0, 104, 210, 0.3);
+  margin-top: 0.2rem;
+}
+
+.modal-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(0, 104, 210, 0.4);
+}
+
+.modal-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.modal-success-screen {
+  padding: 2.5rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.modal-success-icon {
+  font-size: 3rem;
+  animation: successPop 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes successPop {
+  from { transform: scale(0.4); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.modal-success-screen h3 {
+  margin: 0;
+  font: 700 1.4rem/1.2 "Sora", "Segoe UI", sans-serif;
+  color: #0a7a3c;
+}
+
+.modal-success-screen p {
+  margin: 0;
+  font: 400 0.95rem/1.5 "Space Grotesk", "Segoe UI", sans-serif;
+  color: #5a7288;
+}
+
+@media (max-width: 540px) {
+  .modal-phone-row {
+    flex-direction: column;
+  }
+
+  .phone-code-wrap {
+    flex: unset;
+  }
+
+  .modal-form {
+    padding: 1.2rem 1.2rem 1.5rem;
+  }
+
+  .modal-header-gradient {
+    padding: 1.5rem 1.2rem 1.2rem;
+  }
+}
+

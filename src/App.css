@@ -1702,8 +1702,9 @@ button:disabled {
   background: linear-gradient(135deg, #f0f8ff 0%, #e8f4ff 100%);
   border: 1px solid #c7dced;
   border-radius: 1.5rem;
-  margin: 2rem 1.5rem 3rem;
+  margin: 2rem auto 3rem;
   max-width: 1000px;
+  width: min(1000px, calc(100% - 3rem));
   padding: 4rem 2rem 3.5rem;
 }
 
@@ -1954,6 +1955,188 @@ button:disabled {
 
   .modal-header-gradient {
     padding: 1.5rem 1.2rem 1.2rem;
+  }
+}
+
+/* ============================================================
+   Dashboard Enhancements
+   ============================================================ */
+
+.dashboard-header-actions {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.dashboard-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+}
+
+.dashboard-highlight-card {
+  padding: 0.9rem 1rem;
+  background: linear-gradient(165deg, #ffffff 0%, #f4f9ff 100%);
+}
+
+.highlight-kicker {
+  margin: 0;
+  font: 600 0.72rem/1 "Space Grotesk", "Segoe UI", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5a7288;
+}
+
+.highlight-value {
+  margin: 0.45rem 0 0;
+  font: 700 1.02rem/1.2 "Sora", "Segoe UI", sans-serif;
+  color: #17344d;
+}
+
+.deploy-pay-card {
+  margin-top: 0.6rem;
+  border: 1px solid #d4e4f1;
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, #f6fbff 0%, #f2f8ff 100%);
+  padding: 0.85rem 0.9rem;
+}
+
+.deploy-pay-actions {
+  margin-top: 0.55rem;
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 980px) {
+  .dashboard-highlight-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .dashboard-highlight-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   Admin Panel
+   ============================================================ */
+
+.admin-screen {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-header {
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-header-actions {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+}
+
+.admin-stat-card {
+  padding: 1rem;
+  background: linear-gradient(135deg, #ffffff 0%, #f4f9ff 100%);
+}
+
+.admin-stat-label {
+  margin: 0;
+  font: 600 0.75rem/1 "Space Grotesk", "Segoe UI", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #5a7288;
+}
+
+.admin-stat-value {
+  margin: 0.5rem 0 0;
+  font: 700 clamp(1.4rem, 3.2vw, 2rem)/1.1 "Sora", "Segoe UI", sans-serif;
+  color: #17344d;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.admin-control-card,
+.admin-table-card {
+  padding: 1.2rem;
+}
+
+.admin-control-status {
+  margin-top: 0.7rem;
+}
+
+.admin-table-wrap {
+  overflow: auto;
+  margin-top: 0.8rem;
+}
+
+.admin-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 420px;
+}
+
+.admin-table-wrap th,
+.admin-table-wrap td {
+  text-align: left;
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid #dce8f4;
+  font: 500 0.83rem/1.35 "Space Grotesk", "Segoe UI", sans-serif;
+  color: #234059;
+}
+
+.admin-table-wrap th {
+  font-weight: 700;
+  color: #17344d;
+}
+
+.admin-login-panel {
+  max-width: 620px;
+}
+
+.admin-credentials-box {
+  margin-top: 0.9rem;
+  border: 1px solid #d7e4ef;
+  border-radius: 0.9rem;
+  background: #f8fbff;
+  padding: 0.85rem 0.95rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+@media (max-width: 1080px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
   }
 }
 

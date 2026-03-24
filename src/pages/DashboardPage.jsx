@@ -1,7 +1,9 @@
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
+import { simulateDeploymentPayment } from "../services/paymentService";
 import { generateWebsiteComponent, refineSiteWithInstruction } from "../services/websiteGenerator";
 
 const GEN_STEPS = [
@@ -110,7 +112,8 @@ const initialFormData = {
 };
 
 function DashboardPage() {
-  const { signOutUser, user } = useAuth();
+  const navigate = useNavigate();
+  const { signOutUser, user, isAdmin } = useAuth();
   const [formData, setFormData] = useState(initialFormData);
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationPhase, setGenerationPhase] = useState("Idle");
@@ -125,10 +128,33 @@ function DashboardPage() {
   const [chatInput, setChatInput] = useState("");
   const [isChatting, setIsChatting] = useState(false);
   const [chatError, setChatError] = useState("");
+  const [isPaying, setIsPaying] = useState(false);
+  const [deployUnlocked, setDeployUnlocked] = useState(false);
+  const [paymentStatus, setPaymentStatus] = useState("");
+  const [isGenerationPaused, setIsGenerationPaused] = useState(false);
   const timerRef = useRef(null);
   const previewFrameRef = useRef(null);
   const previewWaitRef = useRef(null);
   const chatBottomRef = useRef(null);
+
+  useEffect(() => {
+    if (!user?.uid) {
+      setDeployUnlocked(false);
+      return;
+    }
+    const paid = localStorage.getItem(`deploy_access_${user.uid}`) === "paid";
+    setDeployUnlocked(paid);
+  }, [user?.uid]);
+
+  useEffect(() => {
+    const syncPauseStatus = () => {
+      setIsGenerationPaused(localStorage.getItem("admin_generation_paused") === "true");
+    };
+
+    syncPauseStatus();
+    window.addEventListener("storage", syncPauseStatus);
+    return () => window.removeEventListener("storage", syncPauseStatus);
+  }, []);
 
   useEffect(() => {
     function handlePreviewMessage(event) {
@@ -172,6 +198,12 @@ function DashboardPage() {
 
   async function handleGenerate(event) {
     event.preventDefault();
+
+    if (isGenerationPaused && !isAdmin) {
+      setGeneratorError("Generation is temporarily paused by admin. Please try again later.");
+      return;
+    }
+
     setGeneratorError("");
     setSaveStatus("");
     setGeneratedSite(null);
@@ -325,6 +357,60 @@ function DashboardPage() {
     setTimeout(() => URL.revokeObjectURL(previewUrl), 60000);
   }
 
+  async function handleLogout() {
+    await signOutUser();
+    navigate("/", { replace: true });
+  }
+
+  async function handleMockPayment() {
+    if (!user?.uid || isPaying) {
+      return;
+    }
+
+    setPaymentStatus("");
+    setIsPaying(true);
+
+    try {
+      const paymentResult = await simulateDeploymentPayment({ amount: 29 });
+
+      localStorage.setItem(`deploy_access_${user.uid}`, "paid");
+      setDeployUnlocked(true);
+      setPaymentStatus("Payment successful. Deployment access unlocked for this account.");
+
+      try {
+        await addDoc(collection(db, "users", user.uid, "payments"), {
+          plan: "deployment-basic",
+          amount: paymentResult.amount,
+          currency: paymentResult.currency,
+          status: paymentResult.status,
+          paymentId: paymentResult.paymentId,
+          provider: paymentResult.provider,
+          createdAt: serverTimestamp(),
+        });
+      } catch {
+        // Local unlock still works even if analytics save fails.
+      }
+    } finally {
+      setIsPaying(false);
+    }
+  }
+
+  function handleDeployRequest() {
+    if (!generatedSite) {
+      setPaymentStatus("Generate a website first before requesting deployment.");
+      return;
+    }
+
+    if (!deployUnlocked) {
+      setPaymentStatus("Please complete temporary deployment payment first.");
+      return;
+    }
+
+    setPaymentStatus(
+      "Deployment pipeline integration is planned for the next phase. Payment is already confirmed.",
+    );
+  }
+
   const currentGenStep = getGenStep(elapsedSeconds);
   const genProgress = getGenProgress(elapsedSeconds);
   const genMessage = GEN_MESSAGES[Math.floor(elapsedSeconds / 4) % GEN_MESSAGES.length];
@@ -379,10 +465,36 @@ function DashboardPage() {
           <h1>Generate Website Components</h1>
           <p className="subtext">Signed in as {user?.email}</p>
         </div>
-        <button className="ghost-button" type="button" onClick={signOutUser}>
-          Log Out
-        </button>
+        <div className="dashboard-header-actions">
+          {isAdmin ? (
+            <button className="ghost-button" type="button" onClick={() => navigate("/admin")}>
+              Admin Panel
+            </button>
+          ) : null}
+          <button className="ghost-button" type="button" onClick={handleLogout}>
+            Log Out
+          </button>
+        </div>
       </header>
+
+      <section className="dashboard-highlight-grid">
+        <article className="panel dashboard-highlight-card">
+          <p className="highlight-kicker">Generation</p>
+          <p className="highlight-value">{generationPhase}</p>
+        </article>
+        <article className="panel dashboard-highlight-card">
+          <p className="highlight-kicker">Preview</p>
+          <p className="highlight-value">{previewStatus.toUpperCase()}</p>
+        </article>
+        <article className="panel dashboard-highlight-card">
+          <p className="highlight-kicker">Deploy Access</p>
+          <p className="highlight-value">{deployUnlocked ? "UNLOCKED" : "LOCKED"}</p>
+        </article>
+        <article className="panel dashboard-highlight-card">
+          <p className="highlight-kicker">System Status</p>
+          <p className="highlight-value">{isGenerationPaused ? "PAUSED" : "ACTIVE"}</p>
+        </article>
+      </section>
 
       <section className="dashboard-grid dashboard-grid-3col">
         <article className="panel form-panel">
@@ -468,6 +580,31 @@ function DashboardPage() {
                 <p className="status-line success-text">✅ Completed in {lastDurationSeconds}s</p>
               ) : null}
               <p className="status-hint">Typical generation: 10–35s</p>
+            </div>
+
+            <div className="deploy-pay-card" role="status" aria-live="polite">
+              <p className="status-title">Deployment Access (Temporary Payment)</p>
+              <p className="status-line">
+                Unlock deployment after one-time test payment. Actual deployment integration comes next phase.
+              </p>
+              <div className="deploy-pay-actions">
+                <button
+                  className="primary-button"
+                  type="button"
+                  onClick={handleMockPayment}
+                  disabled={deployUnlocked || isPaying}
+                >
+                  {deployUnlocked ? "Payment Completed" : isPaying ? "Processing Payment..." : "Pay $29"}
+                </button>
+                <button
+                  className="ghost-button"
+                  type="button"
+                  onClick={handleDeployRequest}
+                >
+                  Request Deployment
+                </button>
+              </div>
+              {paymentStatus ? <p className="status-hint">{paymentStatus}</p> : null}
             </div>
           </form>
         </article>

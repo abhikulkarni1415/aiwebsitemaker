@@ -1,15 +1,41 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Generated websites saved per authenticated user
-    match /users/{userId}/generatedSites/{docId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+    function signedIn() {
+      return request.auth != null;
     }
 
-    // Contact submissions created from generated pages
-    match /submissions/{docId} {
-      allow create: if request.auth != null;
-      allow read: if false;
+    // Admin account is recognized from this email or from docs in /admins/{uid}
+    function isAdmin() {
+      return signedIn() && (
+        request.auth.token.email == "admin@aiwebsitemaker.com" ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
     }
+
+    match /users/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
+
+      match /generatedSites/{docId} {
+        allow read, write: if signedIn() && (request.auth.uid == userId || isAdmin());
+      }
+
+      match /payments/{docId} {
+        allow create: if signedIn() && request.auth.uid == userId;
+        allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
+      }
+    }
+
+    match /contactSubmissions/{docId} {
+      allow create: if true;
+      allow read: if isAdmin();
+    }
+
+    // Admin records used to grant admin privileges by uid.
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if isAdmin();
+    }
+
   }
 }
